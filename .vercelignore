@@ -1,0 +1,12 @@
+scratch
+examples
+sdk
+__pycache__
+**/__pycache__
+*.db
+*.db-wal
+*.db-shm
+*.md
+preview*.png
+first-page*.png
+INFINITYX.png

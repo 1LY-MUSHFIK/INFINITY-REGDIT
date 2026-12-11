@@ -1,0 +1,15 @@
+# Netlify front door for INFINITY X AUTH.
+# Netlify cannot run Python, so the Flask app runs on Render and Netlify
+# forwards every request to it. The netlify.app link then shows the whole
+# site: landing page, login, dashboard and API.
+
+[build]
+  publish = "netlify/public"
+  functions = "netlify/functions"
+  command = "echo 'No build step. Netlify only proxies to the Render backend.'"
+
+[[redirects]]
+  from = "/*"
+  to = "https://YOUR-APP-NAME.onrender.com/:splat"
+  status = 200
+  force = true

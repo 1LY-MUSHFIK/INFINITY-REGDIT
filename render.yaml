@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: infinityx-auth
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120 --access-logfile - --error-logfile - wsgi:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+      - key: PYTHONDONTWRITEBYTECODE
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # Persistent database (Neon free plan). Paste the connection string in
+      # the Render dashboard. Without it every account is lost on restart.
+      - key: DATABASE_URL
+        sync: false
+      # Signs the login session cookie. Render makes a random value.
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      # Free instances have no permanent disk, so keep runtime files in /tmp.
+      - key: alizaib_auth_STORAGE
+        value: /tmp/infinityx_storage
